@@ -1,4 +1,4 @@
-use std::io::{BufRead, Seek};
+use std::io::BufRead;
 
 fn parse_num(vec: &[u8]) -> u64 {
 	vec.iter().fold(0, |acc, &b| acc * 10 + u64::from(b - b'0'))

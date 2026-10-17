@@ -1,7 +1,7 @@
-use std::io::{BufRead, Read, Seek};
+use std::io::Read;
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut map: Vec<Option<usize>> = Vec::new();
 
 	for (i, byte) in reader.bytes().enumerate() {

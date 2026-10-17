@@ -1,6 +1,6 @@
 use std::{
 	collections::{HashMap, HashSet},
-	io::{BufRead, Seek},
+	io::BufRead,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -10,7 +10,7 @@ struct Position {
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut width: i8 = 0;
 	let mut height: i8 = 0;
 

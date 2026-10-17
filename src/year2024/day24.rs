@@ -93,7 +93,7 @@ impl From<&str> for Operation {
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut values: HashMap<ID, u8> = HashMap::new();
 	let mut operations: HashMap<ID, (Operation, ID, ID)> = HashMap::new();
 

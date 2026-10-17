@@ -1,4 +1,4 @@
-use std::io::{BufRead, Seek};
+use std::io::BufRead;
 
 fn read_ranges<R: BufRead>(reader: &mut R) -> Vec<std::ops::RangeInclusive<u64>> {
 	let mut buf = vec![];

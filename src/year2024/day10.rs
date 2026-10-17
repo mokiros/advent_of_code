@@ -1,6 +1,6 @@
 use std::{
 	collections::HashSet,
-	io::{BufRead, Seek},
+	io::BufRead,
 };
 
 use crate::util::{direction::Direction, matrix::Matrix, position::Position};

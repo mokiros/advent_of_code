@@ -1,4 +1,4 @@
-use std::io::{BufRead, Read, Seek};
+use std::io::Read;
 
 fn part_1(file: &str) -> i32 {
 	let re = regex::Regex::new(r"mul\((\d+),(\d+)\)");

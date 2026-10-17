@@ -1,4 +1,4 @@
-use std::io::{BufRead, Read, Seek};
+use std::io::Read;
 
 fn find_highest<const N: usize>(line: &[u8]) -> u64 {
 	(0..N)
@@ -22,7 +22,7 @@ fn find_highest<const N: usize>(line: &[u8]) -> u64 {
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut part1: u64 = 0;
 	let mut part2: u64 = 0;
 

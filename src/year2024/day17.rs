@@ -92,7 +92,7 @@ fn run(
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut lines = reader.lines();
 
 	let re = Regex::new(r"Register ([ABC]): (\d+)").unwrap();

@@ -1,4 +1,4 @@
-use std::io::{BufRead, Seek};
+use std::io::BufRead;
 
 const fn calc(x1: i64, y1: i64, x2: i64, y2: i64, x3: i64, y3: i64) -> Option<i64> {
 	let n1 = x1 * y3 - y1 * x3;
@@ -20,7 +20,7 @@ const fn calc(x1: i64, y1: i64, x2: i64, y2: i64, x3: i64, y3: i64) -> Option<i6
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let re = regex::Regex::new(r"(\d+)").unwrap();
 	let mut numbers = Vec::with_capacity(6);
 

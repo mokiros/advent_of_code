@@ -1,6 +1,6 @@
 use std::{
 	collections::HashSet,
-	io::{BufRead, Seek},
+	io::BufRead,
 };
 
 use crate::util::matrix::Matrix;
@@ -63,7 +63,7 @@ fn calculate_area(
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut data: Vec<Option<char>> = Vec::new();
 	let mut width: u8 = 0;
 	let mut height: u8 = 0;

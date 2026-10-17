@@ -1,4 +1,4 @@
-use std::io::{BufRead, Seek};
+use std::io::BufRead;
 
 #[derive(Clone, Copy)]
 enum Op {
@@ -70,7 +70,7 @@ fn recursive(numbers: &Vec<i64>, target: i64, operations: &mut [Op; 16], n: u8) 
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut p1: i64 = 0;
 	let mut p2: i64 = 0;
 

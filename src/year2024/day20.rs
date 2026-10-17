@@ -1,9 +1,9 @@
-use std::{collections::HashMap, io::BufRead};
+use std::collections::HashMap;
 
 use crate::util::{direction::Direction, matrix::Matrix, position::Position};
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let (map, start_pos, end_pos) = Matrix::read_map_with_start_and_end(reader, |c| c == '#');
 
 	let mut costs: HashMap<Position, isize> = HashMap::new();

@@ -146,7 +146,7 @@ fn calculate_gps(map: &Matrix<MapPart>) -> i64 {
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut data = Vec::new();
 	let mut width = 0;
 	let mut height = 0;

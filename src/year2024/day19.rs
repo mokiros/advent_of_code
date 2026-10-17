@@ -1,7 +1,7 @@
 use std::io::BufRead;
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
-	let mut reader = std::io::Cursor::new(buffer);
+	let reader = std::io::Cursor::new(buffer);
 	let mut lines = reader.lines();
 
 	let mut p1 = 0;
