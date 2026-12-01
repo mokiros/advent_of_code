@@ -16,8 +16,8 @@ fn bfs(map: &Matrix<u16>, iteration: u16) -> Option<usize> {
 		y: HEIGHT as isize - 1,
 	};
 
-	let mut visited = Matrix::new(WIDTH as u8, HEIGHT as u8, vec![false; WIDTH * HEIGHT]);
-	let mut costs = Matrix::new(WIDTH as u8, HEIGHT as u8, vec![0; WIDTH * HEIGHT]);
+	let mut visited = Matrix::new(WIDTH, HEIGHT, vec![false; WIDTH * HEIGHT]);
+	let mut costs = Matrix::new(WIDTH, HEIGHT, vec![0; WIDTH * HEIGHT]);
 	let mut queue = VecDeque::with_capacity(WIDTH * HEIGHT);
 
 	queue.push_front(start_position);
@@ -48,8 +48,7 @@ fn bfs(map: &Matrix<u16>, iteration: u16) -> Option<usize> {
 
 pub fn solve(buffer: &[u8]) -> (String, String) {
 	let reader = std::io::Cursor::new(buffer);
-	let mut map: Matrix<u16> =
-		Matrix::new(WIDTH as u8, HEIGHT as u8, vec![u16::MAX; WIDTH * HEIGHT]);
+	let mut map: Matrix<u16> = Matrix::new(WIDTH, HEIGHT, vec![u16::MAX; WIDTH * HEIGHT]);
 	let mut bytes = Vec::new();
 
 	let mut max: u16 = 0;

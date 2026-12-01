@@ -7,8 +7,8 @@ fn read_map<R: BufRead>(reader: R) -> (Matrix<bool>, Position, Position) {
 	let mut end_position: Option<Position> = Some(Position { x: 0, y: 0 });
 
 	let mut data: Vec<bool> = Vec::new();
-	let mut width: u8 = 0;
-	let mut height: u8 = 0;
+	let mut width = 0;
+	let mut height = 0;
 
 	for line in reader.lines() {
 		let line = line.unwrap();
@@ -21,14 +21,14 @@ fn read_map<R: BufRead>(reader: R) -> (Matrix<bool>, Position, Position) {
 			match char {
 				'S' => {
 					start_position = Some(Position {
-						x: isize::from(width - 1),
-						y: isize::from(height - 1),
+						x: isize::try_from(width - 1).unwrap(),
+						y: isize::try_from(height - 1).unwrap(),
 					});
 				}
 				'E' => {
 					end_position = Some(Position {
-						x: isize::from(width - 1),
-						y: isize::from(height - 1),
+						x: isize::try_from(width - 1).unwrap(),
+						y: isize::try_from(height - 1).unwrap(),
 					});
 				}
 				_ => (),

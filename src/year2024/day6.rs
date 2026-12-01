@@ -13,13 +13,13 @@ enum MapPart {
 }
 
 fn read_map<R: BufRead>(reader: &mut R) -> (Matrix<MapPart>, Position) {
-	let mut width: u8 = 0;
-	let mut height: u8 = 0;
+	let mut width = 0;
+	let mut height = 0;
 	let mut data: Vec<MapPart> = Vec::new();
 	let mut guard_position: Option<Position> = None;
 	for (y, line) in reader.lines().enumerate() {
 		let line = line.unwrap();
-		width = u8::try_from(line.len()).unwrap();
+		width = line.len();
 		height += 1;
 
 		for (x, char) in line.chars().enumerate() {

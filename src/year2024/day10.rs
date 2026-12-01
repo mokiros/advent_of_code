@@ -1,7 +1,4 @@
-use std::{
-	collections::HashSet,
-	io::BufRead,
-};
+use std::{collections::HashSet, io::BufRead};
 
 use crate::util::{direction::Direction, matrix::Matrix, position::Position};
 
@@ -18,8 +15,8 @@ fn read_map<R: BufRead>(reader: &mut R) -> (Matrix<u8>, HashSet<Position>) {
 			let n = char.to_digit(10).unwrap();
 			if n == 0 {
 				start_positions.insert(Position {
-					x: width,
-					y: height,
+					x: isize::try_from(width).unwrap(),
+					y: isize::try_from(height).unwrap(),
 				});
 			}
 			data.push(u8::try_from(n).unwrap());
@@ -28,14 +25,7 @@ fn read_map<R: BufRead>(reader: &mut R) -> (Matrix<u8>, HashSet<Position>) {
 		height += 1;
 	}
 
-	(
-		Matrix::new(
-			u8::try_from(width).unwrap(),
-			u8::try_from(height).unwrap(),
-			data,
-		),
-		start_positions,
-	)
+	(Matrix::new(width, height, data), start_positions)
 }
 
 pub fn solve(buffer: &[u8]) -> (String, String) {

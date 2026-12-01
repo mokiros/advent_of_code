@@ -4,16 +4,42 @@ use super::position::Position;
 
 #[derive(Debug, Clone)]
 pub struct Matrix<T> {
-	pub width: u8,
-	pub height: u8,
+	pub width: usize,
+	pub height: usize,
 	pub data: Vec<T>,
 }
 
 #[allow(unused)]
 impl<T: Copy> Matrix<T> {
-	pub const fn new(width: u8, height: u8, data: Vec<T>) -> Self {
+	pub const fn new(width: usize, height: usize, data: Vec<T>) -> Self {
 		Self {
 			width,
+			height,
+			data,
+		}
+	}
+
+	pub fn read_map(input: &[u8], char_fn: fn(char: char) -> T) -> Self {
+		let mut data: Vec<T> = Vec::new();
+		let mut max_width = 0;
+		let mut width = 0;
+		let mut height = 0;
+
+		for byte in input {
+			if *byte == b'\n' {
+				if width != 0 {
+					width = 0;
+					height += 1;
+				}
+				continue;
+			}
+			width += 1;
+			max_width = max_width.max(width);
+			data.push(char_fn(*byte as char));
+		}
+
+		Self {
+			width: max_width,
 			height,
 			data,
 		}
@@ -81,6 +107,10 @@ impl<T: Copy> Matrix<T> {
 		self.get_idx(x, y).map(|idx| &mut self.data[idx])
 	}
 
+	pub fn get_neighbours(&self, pos: Position) -> [Option<T>; 8] {
+		pos.neighbours().map(|pos| self.get(pos.x, pos.y))
+	}
+
 	pub fn set(&mut self, x: isize, y: isize, value: T) {
 		if let Some(idx) = self.get_idx(x, y) {
 			self.data[idx] = value;
@@ -90,7 +120,7 @@ impl<T: Copy> Matrix<T> {
 	}
 
 	pub fn to_string(&self, char_fn: fn(element: &T) -> char) -> String {
-		let mut s = String::with_capacity(self.width as usize * self.height as usize);
+		let mut s = String::with_capacity(self.width * self.height);
 		for y in 0..self.height {
 			for x in 0..self.width {
 				s.push(char_fn(&self.get(x as isize, y as isize).unwrap()));

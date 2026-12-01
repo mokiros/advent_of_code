@@ -74,6 +74,19 @@ impl Position {
 	pub fn manhattan_distance(&self, other: &Self) -> isize {
 		(self - other).manhattan_length()
 	}
+
+	pub fn neighbours(&self) -> [Self; 8] {
+		[
+			self + Self::new(-1, -1),
+			self + Self::new(0, -1),
+			self + Self::new(1, -1),
+			self + Self::new(-1, 0),
+			self + Self::new(1, 0),
+			self + Self::new(-1, 1),
+			self + Self::new(0, 1),
+			self + Self::new(1, 1),
+		]
+	}
 }
 
 impl Add<Self> for Position {

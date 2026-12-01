@@ -1,7 +1,4 @@
-use std::{
-	collections::HashSet,
-	io::BufRead,
-};
+use std::{collections::HashSet, io::BufRead};
 
 use crate::util::matrix::Matrix;
 
@@ -38,9 +35,7 @@ fn calculate_area(
 				let is_current_plot = check(nx, ny);
 				let is_corner_plot = check(nx + previous.0, ny + previous.1);
 
-				if is_current_plot == is_previous_plot
-					&& (!is_corner_plot || !is_current_plot)
-				{
+				if is_current_plot == is_previous_plot && (!is_corner_plot || !is_current_plot) {
 					angles += 1;
 				}
 
@@ -65,8 +60,8 @@ fn calculate_area(
 pub fn solve(buffer: &[u8]) -> (String, String) {
 	let reader = std::io::Cursor::new(buffer);
 	let mut data: Vec<Option<char>> = Vec::new();
-	let mut width: u8 = 0;
-	let mut height: u8 = 0;
+	let mut width = 0;
+	let mut height = 0;
 
 	for line in reader.lines() {
 		height += 1;
