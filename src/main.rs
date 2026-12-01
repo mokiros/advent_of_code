@@ -8,6 +8,7 @@ mod util;
 mod year2015;
 mod year2024;
 mod year2025;
+mod year2026;
 
 pub type Solver = fn(&[u8]) -> (String, String);
 
@@ -35,6 +36,7 @@ const SOLVERS_BY_YEAR: &[(u16, &[(u8, Solver)])] = &[
 	(2015, year2015::SOLVERS),
 	(2024, year2024::SOLVERS),
 	(2025, year2025::SOLVERS),
+	(2026, year2026::SOLVERS),
 ];
 
 fn check_example(year: u16, day: u8, solve: Solver) -> Result<()> {
